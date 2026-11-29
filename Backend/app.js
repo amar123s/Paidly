@@ -22,7 +22,7 @@ app.use(express.json());
 
 app.get("/health",(req,res)=>res.json({ok:true}));
 app.use("/api/invoices",invoiceRoutes)
-app.use("webhook",webhookRoutes)
+app.use("/webhook",webhookRoutes)
 app.use("/api/auth",authRoutes)
 app.use("/api/agent",agentRoutes)
 app.use("/api/actions",actionRoutes)

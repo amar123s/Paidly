@@ -1,5 +1,5 @@
 import { Router } from "express";
-import redis from "ioredis";
+import redis from "../config/Redis.js";
 import Invoice from "../models/Invoice.model.js";
 import { paypalRequest } from "../services/paypal/client.js";
 
