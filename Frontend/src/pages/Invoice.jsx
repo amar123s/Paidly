@@ -4,9 +4,18 @@ import { api } from "../api/client.js";
 
 export default function Invoices(){
     const [invoices,setInvoices] = useState([]);
-    
-    const load =()=> api("/api/invoices").then(setInvoices);
-    useEffect(()=>{load();},[]);
+    const [stats,setStats] = useState(null);
+    useEffect(()=>{api("/api/stats").then(setStats);},[]);
+
+    const load =()=> { api("/api/invoices").then(setInvoices)
+      api("/api/stats").then(setStats);
+    };
+    useEffect(()=>{load();
+      const t = setInterval(load,5000);
+      return () => clearInterval(t)
+    },[]);
+
+    const total =(status) =>(stats?.byStatus.find((s)=> s._id === status)?.totalCents || 0)/100;
 
     async function approve(id){
         await api(`/api/invoices/${id}/approve`,{method:"POST"});
@@ -16,6 +25,11 @@ export default function Invoices(){
       return (
     <>
       <h1>Invoices</h1>
+      <div className="row" style={{ marginBottom: 20 }}>
+        <div className="card"><p className="muted">Collected</p><h1>${total("PAID").toFixed(2)}</h1></div>
+        <div className="card"><p className="muted">Outstanding</p><h1>${total("SENT").toFixed(2)}</h1></div>
+        <div className="card"><p className="muted">Overdue</p><h1>{stats?.overdue ?? 0}</h1></div>
+      </div>
       <div className="card" style={{ padding: 0 }}>
         <table>
           <thead><tr><th>Client</th><th>Item</th><th>Amount</th><th>Status</th><th></th></tr></thead>

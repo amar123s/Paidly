@@ -9,8 +9,8 @@ export function AuthProvider({children}){
 
     async function login(email,password){
         const data = await api("/api/auth/login",{method:"POST",body:{email,password}});
-        localStorage.getItem("token",data.token);
-        localStorage.getItem("user",JSON.stringify(data.user));
+        localStorage.setItem("token",data.token);
+        localStorage.setItem("user",JSON.stringify(data.user));
         setUser(data.user);
     }
 
