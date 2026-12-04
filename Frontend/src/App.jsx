@@ -1,4 +1,4 @@
-import { Routes, Route, Link, Navigate} from "react-router-dom";
+import { Routes, Route,NavLink, Link, Navigate} from "react-router-dom";
 import { useAuth } from "./context/AuthContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Login from "./pages/login.jsx";
@@ -16,9 +16,10 @@ export default function App(){
         <span className="brand">Paidly</span>
         {user ? (
           <>
-            <Link to="/">Invoices</Link>
-            <Link to="/new">New</Link>
-            <Link to="/inbox">Inbox</Link>
+            <NavLink to="/" end>Invoices</NavLink>
+            <NavLink to="/new">New</NavLink>
+            <NavLink to="/clients">Clients</NavLink>
+            <NavLink to="/inbox">Inbox</NavLink>
             <Link to="/login" onClick={logout}>Log out</Link>
           </>
         ) : (
