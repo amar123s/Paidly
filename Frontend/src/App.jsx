@@ -18,7 +18,6 @@ export default function App(){
           <>
             <NavLink to="/" end>Invoices</NavLink>
             <NavLink to="/new">New</NavLink>
-            <NavLink to="/clients">Clients</NavLink>
             <NavLink to="/inbox">Inbox</NavLink>
             <Link to="/login" onClick={logout}>Log out</Link>
           </>
