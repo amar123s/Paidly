@@ -1,0 +1,49 @@
+.lg-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; max-width: 880px; margin: 16px auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+}
+
+/* Left brand panel */
+.lg-side {
+  display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 40px 36px;
+  background: radial-gradient(120% 90% at 0% 0%, #8b7cff2e 0%, transparent 60%), var(--bg);
+  border-right: 1px solid var(--border);
+}
+.lg-logo { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.lg-logo span { color: var(--accent); }
+.lg-tag { color: var(--muted); max-width: 280px; }
+.lg-points { list-style: none; padding: 0; display: grid; gap: 16px; }
+.lg-points li { display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; color: var(--muted); }
+.lg-points b { display: block; color: var(--text); font-weight: 600; font-size: 14px; }
+.lg-dot { width: 8px; height: 8px; margin-top: 6px; flex: none; border-radius: 50%; background: var(--accent); }
+
+/* Form */
+.lg-form { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 40px 36px; }
+.lg-form h1 { margin: 0; }
+.lg-sub { margin: -10px 0 4px; font-size: 14px; }
+.lg-field label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.lg-input { position: relative; }
+.lg-input input { padding-left: 38px; padding-right: 38px; }
+.lg-icon { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px;
+  transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.lg-input input:focus ~ .lg-icon, .lg-input:focus-within .lg-icon { color: var(--accent); }
+.lg-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: grid; place-items: center;
+  padding: 6px; background: none; border: none; color: var(--muted); cursor: pointer; border-radius: 6px; }
+.lg-eye:hover { color: var(--text); }
+
+.lg-error { font-size: 14px; color: var(--red); background: #ff6b6b14; border: 1px solid #ff6b6b33;
+  border-radius: 8px; padding: 10px 12px; }
+.lg-submit { width: 100%; display: flex; justify-content: center; align-items: center; min-height: 42px; }
+.lg-spin { width: 16px; height: 16px; border: 2px solid #ffffff55; border-top-color: #fff;
+  border-radius: 50%; animation: lg-rotate 0.7s linear infinite; }
+@keyframes lg-rotate { to { transform: rotate(360deg); } }
+.lg-foot { text-align: center; font-size: 14px; }
+.lg-foot a { color: var(--accent); font-weight: 600; }
+.lg-foot a:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .lg-wrap { grid-template-columns: 1fr; }
+  .lg-side { display: none; }
+  .lg-form { padding: 28px 22px; }
+}
