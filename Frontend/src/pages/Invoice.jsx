@@ -59,6 +59,22 @@ export default function Invoices() {
     }
   }
 
+  async function remove(inv) {
+    const msg = inv.status === "SENT" ? "Cancel this invoice? The client will be notified."
+        : "Delete this invoice permanently?";
+    if(!window.confirm(msg)) return;
+    setBusyId(inv._Id);
+    setError("");
+    try{
+      await api(`/api/invoices/${inv._id}`,{method:"DELETE"});
+      await load();
+    }catch(err){
+      setError(`Could not ${inv.status === "SENT" ? "cancel" : "delete"}: ${err.message}`);
+    }finally{
+      setBusyId(null);
+    }
+  }
+
   const sum = (s) => stats?.byStatus.find((x) => x._id === s)?.totalCents || 0;
   const count = (s) => stats?.byStatus.find((x) => x._id === s)?.count || 0;
 
@@ -183,6 +199,11 @@ export default function Invoices() {
                       {i.status === "DRAFT" && (
                         <button className="btn ghost" disabled={busyId === i._id} onClick={() => approve(i._id)}>
                           {busyId === i._id ? "Approving…" : "Approve"}
+                        </button>
+                      )}
+                      {["DRAFT", "FAILED", "SENT"].includes(i.status) && (
+                        <button className="btn ghost danger" disabled={busyId === i._id} onClick={() => remove(i)}>
+                          {i.status === "SENT" ? "Cancel" : "Delete"}
                         </button>
                       )}
                     </td>

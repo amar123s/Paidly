@@ -3,6 +3,8 @@ import z from "zod";
 import { Router } from "express";
 import { invoiceQueue } from "../queue/invoice.queue.js";
 import { requireAuth } from "../middleware/auth.js";
+import { cancelInvoice } from "../services/paypal/invoice.js";
+import AgentAction from "../models/AgentAction.js"
 
 const router = Router();
 
@@ -48,6 +50,30 @@ router.post("/:id/approve",async(req,res)=>{
         {jobId:`send-${invoice._id}`,attempts:3,backoff:{type:"exponential",delay:5000}}  
     );
     res.json(invoice)
+});
+
+router.delete("/:id",async(req,res)=>{
+    const filter = {_id:req.params.id , owner:req.user.id};
+    const removed = await Invoice.findOneAndDelete({...filter,status:{ $in: ["DRAFT", "FAILED"] }});
+    if(removed) return res.json({deleted:true});
+    
+    const invoice =await Invoice.findOne({...filter,status:"SENT"});
+    if(!invoice){
+        const exists= await Invoice.exists(filter);
+        return res.status(exists?409:404)
+        .json({error: exists ? "This invoice can no longer be removed" : "Not found"})
+    }
+    try{ 
+        await cancelInvoice(invoice.paypalInvoiceId);
+    }catch(err){
+        console.error("PayPAl Cancel Failed:",err.message);
+        return res.status(409).json({ error: "PayPal could not cancel it. It may already be paid." })
+    }
+
+    invoice.status="CANCELLED";
+    await invoice.save();
+    await AgentAction.updateMany({invoice: invoice._id, status: "PENDING" }, { status: "REJECTED"});
+    res.json({cancelled:true})
 });
 
 

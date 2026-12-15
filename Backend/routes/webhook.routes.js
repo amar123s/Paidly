@@ -28,18 +28,29 @@ router.post("/paypal",async(req,res)=>{
 
     const key= `webhook:${event.id}`;
     const firstTime= await redis.set(key,"1","EX",86400,"NX");
-    if(!firstTime) 
-        return  res.sendStatus(200);
+    if(!firstTime) return  res.sendStatus(200);
 
     try{
+        const paypalId = event.resource?.invoice?.id ?? event.resource?.id;
         if(event.event_type === "INVOICING.INVOICE.PAID"){
-            const paypalId = event.resource?.invoice?.id??event.resource?.id;
-            console.log("PAID event for",paypalId);
             await Invoice.findOneAndUpdate(
                 {paypalInvoiceId:paypalId},
                 {status:"PAID",paidAt:new Date()}
             );
+        }else if (event.event_type === "INVOICING.INVOICE.CANCELLED"){
+            const invoice = await Invoice.findByIdAndUpdate(
+                {paypalInvoiceId:paypalId,status:{$ne:"PAID"}},
+                {status:"CANCELLED"},
+                {new:true}
+            );
+            if(invoice){
+                await AgentAction.updateMany(
+                    {invoice:invoice._id,status:"PENDING"},
+                    {status:"REJECTED"}
+                );
+            }
         }
+
         res.sendStatus(200);
     }catch(err){
         await redis.del(key);
