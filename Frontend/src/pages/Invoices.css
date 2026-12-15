@@ -61,3 +61,7 @@
   .iv-stats { grid-template-columns: 1fr 1fr; }
   .iv-search { width: 100%; }
 }
+
+.iv-actions .btn + .btn { margin-left: 8px; }
+.btn.danger { color: var(--red); border-color: #ff6b6b40; }
+.btn.danger:hover { background: #ff6b6b14; }

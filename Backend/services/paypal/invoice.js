@@ -34,3 +34,16 @@ export async function sendReminder(paypalInvoiceId, subject, note) {
     body: { subject, note, send_to_invoicer: false },
   });
 }
+
+export async function cancelInvoice(paypalInvoiceId) {
+     await paypalRequest(`/v2/invoicing/invoices/${paypalInvoiceId}/remind`,{
+        method:"POST",
+        body:{
+            subject:"Invoice cancelled",
+            note:"This invoice has been cancelled.",
+            send_to_invoicer:false,
+            send_to_recipient:true,
+        },
+     });
+    
+}
