@@ -6,6 +6,7 @@ import Invoices from "./pages/invoice.jsx";
 import NewInvoices from "./pages/NewInvoice.jsx";
 import Register from "./pages/Register.jsx";
 import Inbox from "./pages/Inbox.jsx";
+import Clients from  "./pages/Client.jsx";
 
 export default function App(){
   const {user,logout} = useAuth();
@@ -19,6 +20,7 @@ export default function App(){
             <NavLink to="/" end>Invoices</NavLink>
             <NavLink to="/new">New</NavLink>
             <NavLink to="/inbox">Inbox</NavLink>
+            <NavLink to="/client">client</NavLink>
             <Link to="/login" onClick={logout}>Log out</Link>
           </>
         ) : (
@@ -35,6 +37,7 @@ export default function App(){
           <Route path="/" element={<ProtectedRoute><Invoices /></ProtectedRoute>} />
           <Route path="/new" element={<ProtectedRoute><NewInvoices /></ProtectedRoute>} />
           <Route path="/inbox" element={<ProtectedRoute><Inbox /></ProtectedRoute>} />
+          <Route path="/client" element={<ProtectedRoute><Clients /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
