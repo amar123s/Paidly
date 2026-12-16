@@ -1,0 +1,27 @@
+.page-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 20px; }
+.page-head h1 { margin-bottom: 0; }
+
+.client-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.client-stat .label { color: var(--muted); font-size: 13px; }
+.client-stat .value { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
+
+.table-scroll { overflow-x: auto; }
+.client-table tbody tr { transition: background 0.15s; }
+.client-table tbody tr:hover { background: #ffffff08; }
+.client-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.client-cell { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #8b7cff22; color: var(--accent); font-size: 13px; font-weight: 700;
+}
+.client-name { font-weight: 600; }
+.client-email { color: var(--muted); font-size: 13px; }
+
+.pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #ffffff10; color: var(--muted); }
+.pill.fast { color: var(--green); background: #3ecf8e1a; }
+.pill.ok   { color: var(--amber); background: #f5b94a1a; }
+.pill.slow { color: var(--red);   background: #ff6b6b1a; }
+
+@media (max-width: 640px) { .client-stats { grid-template-columns: 1fr; } }

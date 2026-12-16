@@ -12,6 +12,7 @@ import authRoutes from "./routes/auth.routes.js"
 import agentRoutes from "./routes/agent.routes.js"
 import actionRoutes from "./routes/action.route.js"
 import statsRoutes from "./routes/stats.routes.js"
+import clientRoutes from "./routes/clients.routes.js"
 
 const PORT = process.env.PORT || 5000;
 const app = express();
@@ -27,6 +28,7 @@ app.use("/api/auth",authRoutes)
 app.use("/api/agent",agentRoutes)
 app.use("/api/actions",actionRoutes)
 app.use("/api/stats",statsRoutes)
+app.use("/api/clients",clientRoutes)
 
 
 app.use((err,req,res,next)=>{
