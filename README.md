@@ -107,9 +107,5 @@ POST	/api/webhooks/paypal	Receive PayPal webhook events
 Confirm these paths and behaviors against your actual route handlers before publishing.
 
 Roadmap
-- Add invoice cancellation and deletion
-- Implement forgot-password flow
 - Deploy the frontend and backend
 - Harden PayPal webhook signature verification
-- Add webhook idempotency tests
-- Add automated tests for invoice and reminder workflows
