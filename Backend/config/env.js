@@ -10,6 +10,9 @@ const schema = z.object({
     PAYPAL_CLIENT_SECRET: z.string().min(1),
     PAYPAL_BASE_URL: z.string().url(),
     PAYPAL_WEBHOOK_ID: z.string().min(1),
+    CLIENT_URL: z.string().default("http://localhost:5173"),
+    NODE_ENV: z.string().default("development"),
+    RUN_WORKERS: z.enum(["true", "false"]).default("false").transform((v) => v === "true"),
 })
 
 
