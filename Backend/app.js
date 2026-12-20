@@ -1,4 +1,4 @@
-import "dotenv/config"
+import { env } from "./config/env.js";
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
@@ -14,12 +14,12 @@ import actionRoutes from "./routes/action.route.js"
 import statsRoutes from "./routes/stats.routes.js"
 import clientRoutes from "./routes/clients.routes.js"
 
-const PORT = process.env.PORT || 5000;
 const app = express();
 
-app.use(cors());
+app.set("trust proxy",1);
+app.use(cors({origin:env.CLIENT_URL.split(",").map((s)=>s.trim())}));
 app.use(helmet());
-app.use(express.json());
+app.use(express.json({limit:"100kb"}));
 
 app.get("/health",(req,res)=>res.json({ok:true}));
 app.use("/api/invoices",invoiceRoutes)

@@ -4,9 +4,9 @@ import connection from "../config/Redis.js";
 import { ConnectDB } from "../config/Database.js";
 import Invoice from "../models/Invoice.model.js";
 import { createAndSendInvoice } from "../services/paypal/invoice.js";
+import mongoose from "mongoose";
 
-
-await ConnectDB();
+if (mongoose.connection.readyState===0) await ConnectDB();
 
 const worker = new Worker(
     "invoices", async(job)=>{
@@ -39,3 +39,15 @@ worker.on("FAILED",async(job,err)=>{
         await Invoice.findByIdAndUpdate(job.data.invoiceId,{status:"failed"});
     }
 });
+
+worker.on("error",(err)=>console.error("Worker error",err));
+
+if(!process.env.INLINE_WORKERS){
+    const shutdown= async()=>{
+        await worker.close();
+        await mongoose.connection.close();
+        process.exit(0);    
+    };
+    process.on("SIGTERM",shutdown);
+    process.on("SIGINT",shutdown);
+}
