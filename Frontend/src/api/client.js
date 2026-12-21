@@ -1,4 +1,5 @@
-const BASE= import.meta.env.VITE_API_URL || "http://localhost:5001";
+const BASE= import.meta.env.VITE_API_URL;
+if (!BASE) throw new Error("VITE_API_URL is not set");
 
 export async function api(path,{method="GET",body}={}) {
     const token =localStorage.getItem("token");
