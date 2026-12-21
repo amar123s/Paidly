@@ -1,8 +1,8 @@
 import { Routes, Route,NavLink, Link, Navigate} from "react-router-dom";
 import { useAuth } from "./context/AuthContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import Login from "./pages/login.jsx";
-import Invoices from "./pages/invoice.jsx";
+import Login from "./pages/Login.jsx";
+import Invoices from "./pages/Invoice.jsx";
 import NewInvoices from "./pages/NewInvoice.jsx";
 import Register from "./pages/Register.jsx";
 import Inbox from "./pages/Inbox.jsx";
