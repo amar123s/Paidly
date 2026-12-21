@@ -6,7 +6,7 @@ Describe a job in plain words, review the AI-drafted invoice, approve it, and Pa
 
 > **Sandbox only.** Paidly runs entirely on the **PayPal Sandbox**. No real money moves, and it should not be used with live PayPal credentials. It is a portfolio and learning project.
 
-- **Live demo:** `https://<your-cloudflare-url>`
+- **Live demo:** https://paidly.amarbholwankar19.workers.dev
 - **API:** `https://paidly-8n83.onrender.com` (free tier: the first request after idle can take about a minute)
 - **Repo:** [github.com/amar123s/Paidly](https://github.com/amar123s/Paidly)
 
