@@ -17,7 +17,12 @@ import clientRoutes from "./routes/clients.routes.js"
 const app = express();
 
 app.set("trust proxy",1);
-app.use(cors({origin:env.CLIENT_URL.split(",").map((s)=>s.trim())}));
+app.use(cors({
+    origin: env.CLIENT_URL.split(",").map(s => s.trim().replace(/\/$/, "")),
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
 app.use(helmet());
 app.use(express.json({limit:"100kb"}));
 
